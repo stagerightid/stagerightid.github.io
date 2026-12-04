@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage Right Production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&family=League+Spartan:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident production house, poster-like but tidy
+   IDEA a stage on show night: truss, beams, curtain, crowd; sections read like a show running order
+   PICTURE a full-width illustrated stage with sweeping moving-head beams under a lighting truss
+   COLOUR blackout stage ground, curtain red #c8102e leads, cyan gel #22b8cf supports, warm lamp white accent
+   TYPE Big Shoulders Display (marquee lettering) + Figtree
+   LAYOUT laptop: dark hero with title row above full-bleed stage; bands below in full width. phone: title, stage, button, then stacked sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#100c13);--ink:light-dark(#18121c,#f2edf4);--soft:light-dark(#5b5161,#b9afbf);--panel:light-dark(#f6f2f5,#1b151f);--line:light-dark(#e4dce3,#2e2533);--red:#c8102e;--red2:light-dark(#a00d25,#ff4d63);--cyan:#22b8cf;--warm:#ffe6bd;--night:#0c0910}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+h3{font-size:28px;font-weight:800}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:16px;font-family:inherit;cursor:pointer;transition:background .2s}
+.btn:hover{background:#e01535}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(8px);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;text-decoration:none;margin-right:auto;line-height:1}
+.logo small{font-size:11px;font-weight:500;opacity:.85;margin-bottom:-1px}
+.wm{font-family:"League Spartan",Figtree,sans-serif;font-weight:800;font-size:30px;letter-spacing:-.065em;text-transform:lowercase}
+footer .wm{font-size:44px}
+footer .logo small{font-size:14px}
+/* gallery */
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.gal .head p{max-width:46ch;color:var(--soft);margin:0}
+.photos{columns:3 280px;column-gap:16px}
+.photos figure{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:14px;overflow:hidden;background:var(--night)}
+.photos img{display:block;width:100%;height:auto}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,#000000c0)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:#e8e0ea}
+.links a:hover{background:#ffffff14;color:#fff}
+nav .btn{min-height:42px;padding:0 18px}
+/* hero */
+.hero{background:var(--night);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(52px,8vw,108px);font-weight:900;letter-spacing:-.015em}
+.hero h1 span{display:block;color:var(--warm)}
+.hero .lead{color:#d9cfdc;font-size:17px;max-width:52ch}
+.stage{position:relative;height:clamp(300px,42vw,520px);margin-top:clamp(24px,4vw,48px);margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.beam{transform-box:fill-box;transform-origin:50% 0;animation:sweep 7s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.beam{animation:none}html{scroll-behavior:auto}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.about .big{font-size:clamp(22px,2.4vw,30px);line-height:1.35;font-weight:500;margin-top:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:15px}
+.label{font-weight:700;color:var(--red2);margin-bottom:10px;font-size:15px}
+/* services */
+.svc{background:var(--panel)}
+.svc .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.svc .head p{max-width:46ch;color:var(--soft);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.card svg.ic{width:100%;height:120px;margin-bottom:18px;border-radius:12px;background:var(--night)}
+.card ul{margin:14px 0 0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--red)}
+.card p{color:var(--soft);margin:12px 0 0}
+.route{margin-top:auto;padding-top:22px}
+.route .stops span:last-child::before{border-style:dashed}
+.route .stops{display:flex;justify-content:space-between;position:relative;padding-top:6px}
+.route .stops::before{content:"";position:absolute;left:6px;right:6px;top:13px;border-top:2px dashed var(--cyan)}
+.route .stops span{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.route .stops span::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.route .stops span.hq::before{border-color:var(--red);background:var(--red)}
+/* why */
+.why{background:var(--red);color:#fff}
+.why h2{margin-bottom:32px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.grid4 div{border-top:2px solid #ffffff66;padding-top:18px}
+.grid4 h3{font-size:26px;margin-bottom:8px}
+.grid4 p{color:#ffe3e7;margin:0}
+/* process */
+.proc h2{margin-bottom:8px}
+.proc .sub{color:var(--soft);margin-bottom:40px}
+.cues{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;list-style:none;margin:0;padding:0}
+.cues li{position:relative;padding:44px 18px 0 0}
+.cues li::before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;background:var(--line)}
+.cues li::after{content:"";position:absolute;left:0;top:5px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:4px solid var(--red)}
+.cues li:nth-child(4)::after{background:var(--red);box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 22%,transparent)}
+.cues b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:40px;font-weight:900;line-height:1;margin-bottom:8px}
+.cues span{color:var(--soft)}
+/* vision */
+.vm{background:var(--night);color:#fff}
+.vm .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.vm .label{color:#ff7a8c}
+.vm blockquote{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.1;color:var(--warm)}
+.vm ul{margin:0;padding:0;list-style:none}
+.vm li{padding:16px 0;border-top:1px solid #ffffff22;color:#e5dce8;font-size:17px;display:flex;gap:14px}
+.vm li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;background:conic-gradient(from 160deg,transparent 0 30%,var(--cyan) 30% 70%,transparent 70%);border-radius:50%}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.contact .intro p{font-size:19px;color:var(--soft)}
+.info{margin-top:28px;display:grid;gap:14px}
+.info div{padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.info small{display:block;color:var(--soft);font-size:13px}
+.info strong{font-weight:600;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label,legend{font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.checks label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;min-height:44px}
+.checks input{width:18px;height:18px;min-height:0;accent-color:var(--red)}
+.checks label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.req{color:var(--red2)}
+.out{grid-column:1/-1;display:none;background:var(--bg);border:1.5px dashed var(--cyan);border-radius:12px;padding:16px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;margin:8px 0 12px;font:15px/1.5 Figtree,sans-serif}
+.err{color:var(--red2);font-size:14px;grid-column:1/-1;min-height:1em;margin:0}
+footer{background:var(--night);color:#cfc6d2;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff;margin:0}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.card svg.ic{height:140px}}
+@media(max-width:760px){.hero .top,.about,.vm .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cues{grid-template-columns:minmax(0,1fr)}.cues li{padding:0 0 26px 48px}.cues li::before{left:10px;right:auto;top:0;bottom:0;width:4px;height:auto}.cues li:last-child::before{bottom:auto;height:20px}.cues li::after{top:0}.links{display:none}}
+@media(max-width:600px){.grid4,form{grid-template-columns:minmax(0,1fr)}.stage{height:300px}nav .btn{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Stage Right Production"><span class="wm">stage right</span></a>
+    <div class="links"><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#galeri">Galeri</a><a href="#cara-kerja">Cara kerja</a><a href="#kontak">Kontak</a></div>
+    <a class="btn" href="#kontak">Konsultasi</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap top">
+    <h1>Stage Right Production <span>Your Event, Perfectly Staged.</span></h1>
+    <div>
+      <p class="lead">Dari konsep di atas kertas hingga lampu panggung terakhir dipadamkan, kami memastikan setiap detail acara Anda berada di tempat yang tepat. Stage Right Production menyediakan layanan produksi event, tenaga profesional, dan jaringan produksi lintas kota.</p>
+      <a class="btn" href="#kontak">Konsultasikan Event Anda <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="stage"><svg id="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrasi panggung dengan truss lampu, sorot cahaya, dan penonton"></svg></div>
+</header>
+
+<section class="band" id="tentang">
+  <div class="wrap about">
+    <div>
+      <div class="label">Tentang kami</div>
+      <h2>Acara yang baik lahir dari kerja di balik layar yang solid.</h2>
+      <p class="big">Stage Right Production adalah mitra produksi event yang membantu brand, instansi, komunitas, dan penyelenggara acara mewujudkan gagasan menjadi pengalaman yang berjalan rapi dan berkesan.</p>
+    </div>
+    <div>
+      <p style="margin-top:8px">Kami percaya acara yang baik lahir dari kerja di balik layar yang solid: perencanaan yang matang, tim yang tepat, dan eksekusi yang sigap.</p>
+      <p>Dengan jaringan produksi lintas kota, kami menghubungkan kebutuhan acara Anda dengan sumber daya dan tenaga lapangan di berbagai daerah, dengan standar kerja yang terjaga.</p>
+      <div class="label" style="margin-top:24px">Kami bekerja bersama</div>
+      <div class="chips"><span>Brand</span><span>Instansi</span><span>Komunitas</span><span>Penyelenggara acara</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band svc" id="layanan">
+  <div class="wrap">
+    <div class="head">
+      <h2>Layanan kami</h2>
+      <p>Ambil secara menyeluruh atau sesuai kebutuhan: produksi, tenaga, atau dukungan di kota tujuan.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <svg class="ic" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="20" y="16" width="260" height="10" fill="#6b6170"/><path d="M20 26 L40 16 L60 26 L80 16 L100 26 L120 16 L140 26 L160 16 L180 26 L200 16 L220 26 L240 16 L260 26 L280 16" stroke="#9a90a0" fill="none" stroke-width="2"/>
+          <path d="M90 30 L60 104 H120Z" fill="#22b8cf" opacity=".35"/><path d="M150 30 L118 104 H182Z" fill="#ffe6bd" opacity=".45"/><path d="M210 30 L180 104 H240Z" fill="#c8102e" opacity=".45"/>
+          <rect x="84" y="26" width="12" height="8" rx="2" fill="#ddd"/><rect x="144" y="26" width="12" height="8" rx="2" fill="#ddd"/><rect x="204" y="26" width="12" height="8" rx="2" fill="#ddd"/>
+          <rect x="30" y="98" width="240" height="10" fill="#3a3140"/><rect x="34" y="66" width="22" height="32" rx="3" fill="#2a2330"/><circle cx="45" cy="80" r="7" fill="#110d14"/><rect x="244" y="66" width="22" height="32" rx="3" fill="#2a2330"/><circle cx="255" cy="80" r="7" fill="#110d14"/>
+        </svg>
+        <h3>Event Production</h3>
+        <p>Kami menangani kebutuhan teknis dan operasional produksi, mulai dari persiapan hingga pembongkaran.</p>
+        <ul><li>Perencanaan dan manajemen produksi</li><li>Panggung, rigging, dan dekorasi</li><li>Tata suara, tata cahaya, dan multimedia</li><li>Koordinasi vendor dan teknis lapangan</li></ul>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="crew"></svg>
+        <h3>Event Manpower</h3>
+        <p>Kami menyediakan tim yang siap bekerja sesuai skala dan karakter acara.</p>
+        <ul><li>Project officer dan production manager</li><li>Stage manager dan show director</li><li>Kru teknis dan runner</li><li>Liaison officer, usher, dan staf registrasi</li></ul>
+      </article>
+      <article class="card">
+        <svg class="ic" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M40 84 C90 30, 140 100, 170 56 S250 40, 262 70" stroke="#22b8cf" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+          <g fill="#c8102e"><path d="M40 84c-9-12-14-18-14-25a14 14 0 0 1 28 0c0 7-5 13-14 25z"/></g><circle cx="40" cy="59" r="5" fill="#fff"/>
+          <g fill="#22b8cf"><path d="M170 56c-8-10-12-15-12-21a12 12 0 0 1 24 0c0 6-4 11-12 21z"/><path d="M262 70c-8-10-12-15-12-21a12 12 0 0 1 24 0c0 6-4 11-12 21z"/><path d="M108 66c-7-9-10-13-10-18a10 10 0 0 1 20 0c0 5-3 9-10 18z"/></g>
+          <circle cx="170" cy="35" r="4" fill="#0c0910"/><circle cx="262" cy="49" r="4" fill="#0c0910"/><circle cx="108" cy="48" r="3.5" fill="#0c0910"/>
+        </svg>
+        <h3>Jaringan Produksi Lintas Kota</h3>
+        <p>Menggelar acara di luar kota tidak harus rumit. Dari basis tim di Jakarta, Surakarta, dan Surabaya, kami membantu menyiapkan vendor, peralatan, dan tenaga lokal melalui satu pintu koordinasi, sehingga lebih efisien dan tetap terkendali.</p>
+        <div class="route" aria-hidden="true">
+          <div class="stops"><span class="hq">Jakarta</span><span class="hq">Surakarta</span><span class="hq">Surabaya</span><span>Kota Anda</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" id="galeri">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dari persiapan sampai show</h2>
+      <p>Dokumentasi dari lapangan: konser, konferensi, festival, dan kerja kru di balik layar.</p>
+    </div>
+    <div class="photos">
+      <figure><img src="p14.jpg" alt="Operator mixer di posisi FOH saat konser" loading="lazy"><figcaption>Front of house saat konser</figcaption></figure>
+      <figure><img src="p2.jpg" alt="Ballroom dengan kursi bersarung dan panggung berlayar LED" loading="lazy"><figcaption>Konferensi nasional di ballroom</figcaption></figure>
+      <figure><img src="p13.jpg" alt="Penonton memadati konser luar ruang di malam hari" loading="lazy"><figcaption>Konser luar ruang</figcaption></figure>
+      <figure><img src="p5.jpg" alt="Gapura masuk dengan karpet merah" loading="lazy"><figcaption>Gapura dan karpet merah</figcaption></figure>
+      <figure><img src="p9.jpg" alt="Band tampil dengan lampu panggung dan layar besar" loading="lazy"><figcaption>Tata cahaya dan multimedia</figcaption></figure>
+      <figure><img src="p6.jpg" alt="Photobooth festival dengan rumput sintetis" loading="lazy"><figcaption>Photobooth festival</figcaption></figure>
+      <figure><img src="p11.jpg" alt="Tumpukan speaker line array dan flight case" loading="lazy"><figcaption>Sistem suara line array</figcaption></figure>
+      <figure><img src="p4.jpg" alt="Kru berkoordinasi di area acara" loading="lazy"><figcaption>Koordinasi tim di lapangan</figcaption></figure>
+      <figure><img src="p12.jpg" alt="Panggung kecil dengan drum, keyboard, dan lampu merah" loading="lazy"><figcaption>Panggung musik indoor</figcaption></figure>
+      <figure><img src="p15.jpg" alt="Gapura acara sedang dipasang, tangga di depan pintu" loading="lazy"><figcaption>Persiapan sebelum acara</figcaption></figure>
+      <figure><img src="p10.jpg" alt="Pertunjukan di auditorium dengan layar proyektor" loading="lazy"><figcaption>Pertunjukan di auditorium</figcaption></figure>
+      <figure><img src="p8.jpg" alt="Pengisi acara di panggung dengan rig lampu" loading="lazy"><figcaption>Kru dan pengisi acara di panggung</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <h2>Mengapa Stage Right?</h2>
+    <div class="grid4">
+      <div><h3>Satu pintu koordinasi</h3><p>Produksi dan manpower dikelola dalam satu alur kerja.</p></div>
+      <div><h3>Fleksibel</h3><p>Layanan dapat diambil secara menyeluruh atau sesuai kebutuhan.</p></div>
+      <div><h3>Jangkauan lintas kota</h3><p>Dukungan jaringan di lokasi acara Anda.</p></div>
+      <div><h3>Detail yang terjaga</h3><p>Setiap tahap direncanakan, diperiksa, dan dikawal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band proc" id="cara-kerja">
+  <div class="wrap">
+    <h2>Cara kami bekerja</h2>
+    <p class="sub">Lima tahap, dari brief pertama sampai laporan akhir.</p>
+    <ol class="cues">
+      <li><b>Brief</b><span>Memahami tujuan, konsep, dan anggaran Anda.</span></li>
+      <li><b>Plan</b><span>Menyusun rencana produksi, tim, dan jadwal.</span></li>
+      <li><b>Prepare</b><span>Menyiapkan vendor, peralatan, dan kru.</span></li>
+      <li><b>Stage</b><span>Mengeksekusi acara dengan koordinasi penuh.</span></li>
+      <li><b>Wrap</b><span>Pembongkaran, evaluasi, dan laporan.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band vm">
+  <div class="wrap">
+    <div>
+      <div class="label">Visi</div>
+      <blockquote>Menjadi mitra produksi event tepercaya dengan jaringan yang kuat di berbagai kota.</blockquote>
+    </div>
+    <div>
+      <div class="label">Misi</div>
+      <ul>
+        <li>Menghadirkan produksi event yang terencana, aman, dan berkualitas.</li>
+        <li>Menyediakan tenaga event yang kompeten dan bertanggung jawab.</li>
+        <li>Membangun kolaborasi yang adil dan berkelanjutan dengan vendor serta pekerja kreatif di berbagai daerah.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontak">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Punya acara yang ingin diwujudkan?</h2>
+      <p style="margin-top:14px">Ceritakan rencana Anda, dan biarkan kami menyiapkan panggungnya.</p>
+      <div class="info">
+        <div><small>Email</small><strong><a href="mailto:stageright.id@gmail.com">stageright.id@gmail.com</a></strong></div>
+        <div><small>Basis tim</small><strong>Jakarta, Surakarta, Surabaya</strong></div>
+      </div>
+      <p class="note">Isi formulir di samping, salin brief-nya, lalu kirim ke email kami.</p>
+    </div>
+    <form id="brief" novalidate>
+      <div class="f"><label for="nm">Nama <span class="req">*</span></label><input id="nm" autocomplete="name"></div>
+      <div class="f"><label for="org">Organisasi / brand</label><input id="org" autocomplete="organization"></div>
+      <div class="f"><label for="jenis">Jenis acara</label><select id="jenis"><option>Konser / pertunjukan</option><option>Launching produk</option><option>Konferensi / seminar</option><option>Gathering / acara internal</option><option>Festival / acara publik</option><option>Lainnya</option></select></div>
+      <div class="f"><label for="kota">Kota acara</label><input id="kota"></div>
+      <div class="f"><label for="tgl">Perkiraan tanggal</label><input id="tgl" type="date"></div>
+      <div class="f"><label for="pax">Perkiraan peserta</label><input id="pax" inputmode="numeric"></div>
+      <fieldset><legend>Layanan yang dibutuhkan</legend>
+        <div class="checks"><label><input type="checkbox" value="Event Production" checked>Event Production</label><label><input type="checkbox" value="Event Manpower">Event Manpower</label><label><input type="checkbox" value="Jaringan lintas kota">Jaringan lintas kota</label></div>
+      </fieldset>
+      <div class="f full"><label for="msg">Ceritakan rencana Anda</label><textarea id="msg"></textarea></div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="f full" style="flex-direction:row;flex-wrap:wrap;gap:10px"><button class="btn" type="submit">Susun brief</button></div>
+      <div class="out" id="out"><strong>Brief Anda siap. Salin dan kirim ke stageright.id@gmail.com</strong><pre id="txt"></pre><button class="btn ghost" type="button" id="copy">Salin brief</button></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Stage Right Production"><small>Your Event, Perfectly Staged</small><span class="wm">stage right</span></a>
+    <span>Jakarta, Surakarta, Surabaya</span>
+    <span>© 2026 Stage Right Production</span>
+  </div>
+</footer>
+
+<script>
+{
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const s = document.getElementById('scene');
+  const lamps = [190, 300, 410, 520, 680, 790, 900, 1010];
+  const gels = ['#22b8cf', '#ffe6bd', '#ff3b5c', '#ffe6bd', '#ffe6bd', '#ff3b5c', '#ffe6bd', '#22b8cf'];
+  let truss = '';
+  for (let x = 80; x < 1120; x += 26) truss += `M${x} 40 L${x + 13} 58 L${x + 26} 40 `;
+  let towers = '';
+  for (let y = 58; y < 330; y += 22) towers += `M70 ${y} L90 ${y + 11} L70 ${y + 22} M1110 ${y} L1130 ${y + 11} L1110 ${y + 22} `;
+  let folds = '';
+  for (let i = 0; i < 6; i++) {
+    const w = 24;
+    folds += `<rect x="${i * w}" y="0" width="${w}" height="360" fill="url(#fold)"/><rect x="${1200 - (i + 1) * w}" y="0" width="${w}" height="360" fill="url(#fold)"/>`;
+  }
+  let crowd = '';
+  for (let row = 0; row < 3; row++) {
+    const y = 420 + row * 34, n = 26 + row * 2, step = 1260 / n;
+    for (let i = 0; i < n; i++) {
+      const x = -30 + i * step + rnd() * 18, r = 13 + row * 3 + rnd() * 3, c = row === 2 ? '#050307' : row === 1 ? '#0a070d' : '#120d16';
+      crowd += `<ellipse cx="${x}" cy="${y + r * 2.6}" rx="${r * 1.9}" ry="${r * 1.7}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+      if (rnd() > .86) crowd += `<path d="M${x + r} ${y + 14} L${x + r * 1.8} ${y - 40}" stroke="${c}" stroke-width="${r * .55}" stroke-linecap="round"/>`;
+    }
+  }
+  let pix = '';
+  for (let x = 400; x < 800; x += 16) for (let y = 96; y < 250; y += 16) pix += `<rect x="${x + 2}" y="${y + 2}" width="12" height="12" rx="2" fill="#fff" opacity="${(0.04 + rnd() * 0.1).toFixed(2)}"/>`;
+  const beams = lamps.map((x, i) => `<g class="beam" style="animation-delay:${-i * 0.9}s;animation-duration:${6 + (i % 3)}s"><path d="M${x - 6} 68 L${x - 70} 420 L${x + 70} 420 L${x + 6} 68Z" fill="url(#b${i})"/></g>`).join('');
+  const defs = lamps.map((x, i) => `<linearGradient id="b${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${gels[i]}" stop-opacity=".75"/><stop offset="1" stop-color="${gels[i]}" stop-opacity="0"/></linearGradient>`).join('');
+  s.innerHTML = `<defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0910"/><stop offset="1" stop-color="#1e1424"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a0b22"/><stop offset=".55" stop-color="#2a1236"/><stop offset="1" stop-color="#0f5866"/></linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e0718"/><stop offset=".45" stop-color="#c8102e"/><stop offset="1" stop-color="#4a0512"/></linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c40"/><stop offset="1" stop-color="#1a1220"/></linearGradient>
+    <radialGradient id="haze" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe6bd" stop-opacity=".28"/><stop offset="1" stop-color="#ffe6bd" stop-opacity="0"/></radialGradient>
+    ${defs}</defs>
+    <rect width="1200" height="500" fill="url(#sky)"/>
+    <rect x="392" y="88" width="416" height="170" rx="6" fill="url(#scr)"/>${pix}
+    <rect x="392" y="88" width="416" height="170" rx="6" fill="none" stroke="#3b2f42" stroke-width="4"/>
+    <ellipse cx="600" cy="330" rx="420" ry="90" fill="url(#haze)"/>
+    ${beams}
+    <path d="${towers}" stroke="#7d7283" stroke-width="2" fill="none"/>
+    <rect x="66" y="40" width="4" height="300" fill="#9a90a0"/><rect x="90" y="40" width="4" height="300" fill="#9a90a0"/>
+    <rect x="1106" y="40" width="4" height="300" fill="#9a90a0"/><rect x="1130" y="40" width="4" height="300" fill="#9a90a0"/>
+    <rect x="66" y="38" width="1068" height="4" fill="#b3a9b8"/><rect x="66" y="56" width="1068" height="4" fill="#8a7f90"/>
+    <path d="${truss}" stroke="#8a7f90" stroke-width="2" fill="none"/>
+    ${lamps.map(x => `<rect x="${x - 11}" y="60" width="22" height="14" rx="4" fill="#2b2430" stroke="#a79db0"/><circle cx="${x}" cy="72" r="5" fill="#fff"/>`).join('')}
+    ${folds}
+    <path d="M0 0 H1200 V26 Q900 40 600 26 Q300 40 0 26Z" fill="#8e0b22"/>
+    <path d="M140 330 H1060 L1120 368 H80Z" fill="url(#deck)"/><path d="M140 330 H1060" stroke="#ffe6bd" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="80" y="368" width="1040" height="50" fill="#140e18"/>
+    ${[170, 980].map(x => `<rect x="${x}" y="240" width="50" height="90" rx="4" fill="#1c1621" stroke="#3b3040"/><circle cx="${x + 25}" cy="268" r="13" fill="#0a070d"/><circle cx="${x + 25}" cy="306" r="17" fill="#0a070d"/><circle cx="${x + 25}" cy="306" r="6" fill="#3b3040"/>`).join('')}
+    <g fill="#07050a"><circle cx="600" cy="252" r="13"/><path d="M584 268 Q600 260 616 268 L624 330 H576Z"/><path d="M586 272 L560 228" stroke="#07050a" stroke-width="9" stroke-linecap="round"/><path d="M614 272 L640 232" stroke="#07050a" stroke-width="9" stroke-linecap="round"/></g>
+    <path d="M660 330 V262 M650 262 h20" stroke="#5a4f60" stroke-width="3"/>
+    ${crowd}`;
+
+  const crew = document.getElementById('crew');
+  const roles = [60, 115, 170, 225];
+  const cols = ['#c8102e', '#22b8cf', '#ffe6bd', '#c8102e'];
+  crew.innerHTML = roles.map((x, i) => `<g><path d="M${x - 22} 120 Q${x - 22} 74 ${x} 74 Q${x + 22} 74 ${x + 22} 120Z" fill="${cols[i]}"/><circle cx="${x}" cy="54" r="16" fill="#e9d6c8"/><path d="M${x - 17} 50 Q${x} 28 ${x + 17} 50" stroke="#2b2430" stroke-width="4" fill="none"/><rect x="${x + 13}" y="48" width="7" height="12" rx="3" fill="#2b2430"/><path d="M${x + 16} 60 Q${x + 14} 68 ${x + 4} 66" stroke="#2b2430" stroke-width="2" fill="none"/><rect x="${x - 10}" y="88" width="20" height="13" rx="2" fill="#fff" opacity=".9"/></g>`).join('') + '<rect x="250" y="20" width="34" height="26" rx="5" fill="#2b2430" stroke="#22b8cf"/><path d="M258 33 h18 M258 39 h12" stroke="#22b8cf" stroke-width="2"/>';
+
+  const f = document.getElementById('brief');
+  const out = document.getElementById('out');
+  const txt = document.getElementById('txt');
+  const err = document.getElementById('err');
+  const v = id => document.getElementById(id).value.trim();
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!v('nm')) { err.textContent = 'Mohon isi nama Anda.'; document.getElementById('nm').focus(); return; }
+    err.textContent = '';
+    const svc = [...f.querySelectorAll('.checks input:checked')].map(c => c.value).join(', ') || '-';
+    const d = v('tgl');
+    const tgl = d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '-';
+    txt.textContent = `Halo Stage Right Production,\n\nNama: ${v('nm')}\nOrganisasi: ${v('org') || '-'}\nJenis acara: ${v('jenis')}\nKota: ${v('kota') || '-'}\nTanggal: ${tgl}\nPeserta: ${v('pax') || '-'}\nLayanan: ${svc}\n\n${v('msg') || ''}`.trim();
+    out.classList.add('on');
+    out.scrollIntoView({ block: 'nearest' });
+  });
+  document.getElementById('copy').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(txt.textContent); e.target.textContent = 'Tersalin'; }
+    catch { e.target.textContent = 'Salin manual dari kotak di atas'; }
+  });
+}
+</script>
+</body>
+</html>
